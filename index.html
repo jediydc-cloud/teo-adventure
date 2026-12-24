@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071420">
+<title>이세계로 간 테오 · 잃어버린 물건들 | TeoGamz</title>
+<meta name="description" content="야근 중 딱 5분 눈을 붙인 테오의 모험. 다섯 마을을 돌며 물건을 모으고 마지막 한 사람까지 집에 데려다주세요. 설치 없이 브라우저에서 즐기는 테오겜즈 액션 게임입니다.">
+<link rel="icon" href="teogamz.png">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main id="app">
+<header>
+<div class="brand"><img src="teogamz.png" alt=""><b>Teo<span>Gamz</span></b></div>
+<span class="title">이세계로 간 테오</span>
+<div class="controls">
+<button id="pad" aria-pressed="false" title="화면에 조작 버튼 표시">터치</button>
+<button id="mute" type="button" aria-pressed="false">소리 켜짐</button>
+<button id="guide">조작법</button>
+<button id="full" title="전체 화면 전환"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg><span>전체 화면</span></button>
+</div>
+</header>
+<div id="stage">
+<canvas id="canvas" width="1440" height="900" tabindex="0" aria-label="이세계로 간 테오 게임 화면. 방향키로 이동, Enter로 선택합니다."></canvas>
+<div class="cover" id="cover">
+<svg class="night" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#051225"/><stop offset=".54" stop-color="#153853"/><stop offset=".78" stop-color="#337882"/><stop offset="1" stop-color="#112f43"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#28717a"/><stop offset=".4" stop-color="#124759"/><stop offset="1" stop-color="#081b32"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffda8a" stop-opacity=".4"/><stop offset="1" stop-color="#ffda8a" stop-opacity="0"/></radialGradient>
+ <path id="star" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#ffedba"/>
+ <g id="huts"><path d="M0 8L13 0 26 8V19H0ZM28 12L36 6 44 12V19H28Z" fill="#0b2c40"/><path d="M5 11h3v4H5zM15 11h3v4h-3zM33 14h4v3h-4z" fill="#ffda87"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v625H0z"/>
+<circle cx="781" cy="307" r="151" fill="url(#halo)"/><circle cx="781" cy="307" r="44" fill="#ffdfa5"/>
+<g opacity=".56" fill="#9bc3bc"><path d="M660 318q78-6 119 0H660M742 333q102-8 151 0H742M83 242q95-5 167 0H83M127 251q61-4 94 0H127"/></g>
+<g class="stars"><use href="#star" x="110" y="125"/><use href="#star" x="628" y="135"/><use href="#star" x="840" y="74"/><use href="#star" x="300" y="206"/><use href="#star" x="889" y="230"/></g>
+<path stroke="#e9dfb7" stroke-width="2.3" stroke-linecap="round" d="M45 199h.1m36-114h.1m124 83h.1m-3 131h.1m54-187h.1m120 57h.1m-77-126h.1m313 24h.1m51 122h.1m65-71h.1m73 80h.1m104-79h.1m63-62h.1m-220 159h.1m-603 6h.1"/>
+<path d="M0 323l68-32 33 16 38-5 155 94 88 36h210l57-29 65-57 30-8 55 28 110-89 42 8 49-42v251H0Z" fill="#205062"/>
+<path d="M0 307l48 12 37 32 47-7 71 44 67 15 84 54h289l49-25 78-51 65 5 64-47 48 6 53-34v190H0Z" fill="#133b4f"/>
+<path d="M0 364l105 33 96 24 77 24 110 19h278l153-45 70-20 111-46v143H0Z" fill="#0b2c40"/>
+<use href="#huts" x="146" y="400"/><use href="#huts" x="213" y="423"/><use href="#huts" x="787" y="408"/><use href="#huts" x="842" y="393"/>
+<path fill="url(#water)" d="M0 465h1000v160H0z"/>
+<path d="M0 448l180 6 130 17-194 11L0 502ZM1000 439l-310 29 175 8 135 22Z" fill="#0b2c40"/>
+<g stroke-linecap="round" stroke-width="2" stroke="#96e9dd" opacity=".38"><path d="M250 496h80m-39 6h28m-257 18h175m-93 12h55m552-35h62m50 25h118m-55 8h20M10 576h178m87-24h75m303 18h97m22 24h157"/></g>
+<g class="glints" stroke="#ffdc94" stroke-width="3" stroke-linecap="round"><path d="M748 481h64m-52 6h30m4 7h28m-85 10h46m-28 9h58m-10 8h25m-74 12h21m2 17h28m-21 14h15"/></g>
+<g class="boat"><path stroke="#8bddd0" stroke-linecap="round" d="M137 556h165m-139 6h54m30 0h32" /><path d="M165 523l30 31h56l30-31-56 18Z" fill="#ffe5ae"/><path d="M190 530l31-33 29 35-25 9Z" fill="#fff3d4"/><path d="M221 497l4 44 25-9Z" fill="#d78a56"/><path d="M165 523l86 31h-56Z" fill="#ffbe72"/></g>
+</svg>
+<div class="medallion"><img src="teogamz.png" alt=""><b>Teo<span>Gamz</span></b></div>
+<h1>이세계로 간 테오</h1><div class="sub">잃어버린 물건들</div>
+<div id="loading"><progress aria-label="게임 불러오기" max="100" value="0"></progress></div>
+<p role="status" id="message">물안개 나루로 가는 길을 여는 중…</p>
+<small class="edition">공개 베타 &nbsp;·&nbsp; v0.1</small>
+<button id="retry" hidden>다시 열기</button>
+<noscript>이 게임을 플레이하려면 자바스크립트를 켜 주세요.</noscript>
+</div>
+</div>
+<div id="gamepad" aria-label="터치 조작">
+<div class="stick" id="stick"><i></i></div>
+<div class="hot"><button data-key="Escape">뒤로</button><button data-key="Tab">Tab</button><button data-key="KeyJ">수첩</button><button data-key="KeyH">도움</button><button data-key="Enter" class="ok">확인</button></div>
+<div class="ab"><button data-key="KeyA">A</button><button data-key="KeyS">S</button><button data-key="KeyD">D</button><button data-key="KeyF">F</button></div>
+</div>
+<footer><span id="hint">방향키로 이동하고 Enter로 선택하세요.</span><span id="saving" aria-live="polite">이 브라우저에 자동 저장</span><a href="licenses.txt" target="_blank" rel="noopener">라이선스</a></footer>
+<dialog id="tips"><h2>테오의 여행 수첩</h2>
+<p>나루에서는 Tab으로 종이배를 살피고 Enter로 서린을 만나세요.</p>
+<dl><dt id="moveKeys">방향키</dt><dd>이동</dd><dt>방향키</dt><dd>메뉴 선택 · 퍼즐 이동</dd><dt>Enter</dt><dd>선택, 다음 대사, 금빛 목표로 이동</dd>
+<dt data-slot="4">A</dt><dd>물건 조사 또는 망치 공격을 길게 누르기</dd>
+<dt data-slot="5">S</dt><dd>질주 또는 회피로 물길 남기기</dd><dt data-slot="6">D</dt><dd>주변 탐색, 전투 중 물길 폭발과 적탄 반사</dd>
+<dt data-slot="7">F</dt><dd>달빛이 가득 차면 해방</dd><dt>Tab</dt><dd>대화 건너뛰기, 적 조준, 정령 체험</dd>
+<dt>←</dt><dd>이전 대사 다시 읽기 · Backspace도 가능</dd>
+<dt>J · H</dt><dd>수집 수첩 · 도움말 또는 퍼즐 힌트</dd>
+<dt>Esc · M</dt><dd>뒤로 또는 일시 정지 · 음소거</dd></dl>
+<p>플레이 기록은 현재 브라우저에 남습니다. 시크릿 창을 닫거나 사이트 데이터를 지우면 사라질 수 있어요. 터치 조작은 가로 화면을 권장합니다.</p>
+<form method="dialog"><button>게임으로 돌아가기</button></form></dialog>
+</main>
+<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14640720,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14480510,"index.wasm":9331566}};</script>
+<script src="index.js" defer></script>
+<script src="play.js" defer></script>
+</body></html>
