@@ -35,7 +35,7 @@ window.teoFetch=async function(file){
  const name=String(file).split('/').pop();
  if(!sizes[name])return fetch(file);
  received[name]=0;
- const res=await fetch(file+'.bin');
+ const res=await fetch(file+'.bin'+(name==='index.pck'?'?v='+sizes[name]:''));
  if(!res.ok)throw Error(name+' '+res.status);
  const cnt=new TransformStream({transform(chunk,c){
   received[name]=(received[name]||0)+chunk.byteLength;
@@ -76,7 +76,7 @@ function syncBindings(json){
  hints.fight=a+'  망치    '+s+'  회피    '+d+'  꼬리 회전    '+f+'  달빛 해방    Esc  정지';
  hints.puzzle='방향키  이동    '+a+'  회전    H  힌트';
 }
-window.teoView=(name,lesson,muted,labels)=>{
+window.teoView=(name,lesson,muted,labels,selection)=>{
  if(stopped)return;
  syncBindings(labels);
  scene=name;canvas.dataset.lesson=lesson;
@@ -84,6 +84,11 @@ window.teoView=(name,lesson,muted,labels)=>{
  if(running)canvas.dataset.scene=name;
  soundOff=muted;$('mute').textContent=muted?'소리 꺼짐':'소리 켜짐';$('mute').setAttribute('aria-pressed',String(muted));
  $('hint').textContent=hints[name]||(['story','epilogue'].includes(name)?hints.intro:'방향키  선택    Enter  확인    Esc  돌아가기');
+ if(name==='home'&&selection){
+  const [label,id]=JSON.parse(selection);
+  canvas.dataset.menu=id;
+  $('hint').textContent='↑ ↓  메뉴 이동    ·    Enter  선택    ·    '+label;
+ }else delete canvas.dataset.menu;
 };
 function key(code,down){
  if(!running)return;
@@ -146,6 +151,22 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('webglcontextlost',()=>notice('그래픽 연결이 끊겼습니다. 다시 열어 이어 하세요.'));
 window.addEventListener('blur',releaseAll);
 window.addEventListener('keydown',e=>{
+ // A click in the page margin puts keyboard focus on the document instead of the game.
+ // Route only main-menu navigation. Keep native controls and the help dialog operable.
+ if(ready&&!stopped&&scene==='home'&&!$('tips').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!e.isComposing){
+  const arrow=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code);
+  const confirm=['Enter','NumpadEnter','Space'].includes(e.code);
+  const nativeTarget=e.target.closest?.('a,button,input,select,textarea,[contenteditable]');
+  if(arrow||(confirm&&!nativeTarget&&running)){
+   if(!running)reveal();
+   if(e.target!==canvas){
+    e.stopImmediatePropagation();e.preventDefault();
+    remember();
+    if(!e.repeat)tap(e.code);
+    return;
+   }
+  }
+ }
  if(!running&&!stopped&&!$('tips').open&&e.target===canvas&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code!=='F11'){
   if(ready&&['Enter','NumpadEnter','Space'].includes(e.code))reveal();
   e.stopImmediatePropagation();e.preventDefault();return;
