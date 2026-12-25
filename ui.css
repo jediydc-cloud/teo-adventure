@@ -3,6 +3,10 @@
 body{margin:0;background:radial-gradient(ellipse at 50% 60%,#133246,#06111d 76%);color:var(--fg);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;overscroll-behavior:none}
 #app{display:flex;align-items:center;justify-content:center;flex-direction:column; min-height:100vh;min-height:100dvh;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));position:relative}
 #app.touch{--pad:148px}
+#app[data-chain="ready"] [data-key="KeyD"]{background:#ffcf62;color:#111e30;box-shadow:0 0 0 3px #fff4c4,0 0 22px #ffac3e;transform:scale(1.07)}
+#app[data-chain="fired"] [data-key="KeyD"]{background:#88f9de;color:#071c32}
+#app[data-chain="ready"] #hint{color:#ffda74}
+#app[data-chain="fired"] #hint{color:#98ffe0}
 header,footer,#stage,#gamepad{width:min(100%,calc((100vh - var(--lower) - var(--upper) - var(--pad)) * 1.6),1600px);width:min(100%,calc((100dvh - var(--lower) - var(--upper) - var(--pad)) * 1.6),1600px)}
 header,footer,.brand,.controls,button{display:flex;align-items:center}
 header{height:var(--upper);gap:18px;white-space:nowrap}
@@ -32,10 +36,10 @@ footer{height:var(--lower);font-size:12px;color:var(--dim);gap:17px;z-index:1}
 #hint{color:var(--mint);margin-right:auto}
 #saving.warn{color:var(--amber)}
 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-dialog{max-width:min(490px,94vw);max-height:90dvh;overflow:auto;background:#0d2131;color:var(--fg);padding:22px 30px 26px;border:1px solid #5d7481;border-radius:24px;font-size:14px;line-height:1.6;word-break:keep-all}
+dialog{max-width:min(560px,94vw);max-height:90dvh;overflow:auto;background:#0d2131;color:var(--fg);padding:22px 30px 26px;border:1px solid #5d7481;border-radius:24px;font-size:14px;line-height:1.6;word-break:keep-all}
 dialog::backdrop{background:#030911ca}
 h2{color:var(--amber);margin:0}
-dl{display:grid;grid-template-columns:76px 1fr;gap:6px}dt{color:var(--mint);font-weight:bold}dd{margin:0}
+dl{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:4px 10px}dt{color:var(--mint);font-weight:bold}dd{margin:0}
 dialog p{color:#c5d2df}dialog button,#retry{background:var(--amber);color:#151f2d;font-weight:800;min-height:42px;padding:0 24px}dialog button{width:100%}
 #gamepad{display:none;height:var(--pad);user-select:none;-webkit-user-select:none;touch-action:none;pointer-events:none}
 .touch #gamepad{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:min(94vw,360px)}
@@ -49,10 +53,6 @@ dialog p{color:#c5d2df}dialog button,#retry{background:var(--amber);color:#151f2
 #gamepad button:active{color:#1d2633;background:var(--amber)}
 @media(max-width:800px),(max-height:540px){:root{--upper:44px;--lower:28px}.title,footer a{display:none}header,footer{width:100%;gap:5px}.controls{gap:4px}.brand{font-size:16px;gap:4px}.brand img{width:25px;height:25px}button{min-height:30px;padding:4px 8px;font-size:11px}#full span{display:none}footer{font-size:10px}#stage{border-radius:8px}#app{padding-inline:6px}}
 @media(max-width:580px){#hint{display:none}footer{justify-content:center}.stick{width:88px}.hot button{padding:2px 6px}.ab button{height:43px;width:43px}.cover{gap:5px}.sub{font-size:13px}h1{font-size:22px}.medallion img{width:45px}}
-@media(orientation:landscape) and (max-height:600px){
-#app.touch{--pad:0px;--lower:0px} .touch footer{display:none}.touch #stage{max-width:calc(100vw - 172px)}.touch #gamepad{position:absolute;inset:var(--upper) 4px 0 4px;width:auto;height:auto;align-items:flex-end;padding:0 3px 6px}
-.touch .stick{width:79px}.touch .ab button{height:36px;width:36px;font-size:15px}.touch .hot{position:absolute;right:3px;top:4px;max-width:82px;gap:4px}.hot button{padding:2px 4px;font-size:11px}
-}
 #app:fullscreen{background:#02080f;width:100vw;height:100vh;padding:0}
 #app:fullscreen:not(.touch){--upper:0px;--lower:0px}
 #app:fullscreen:not(.touch) header,#app:fullscreen:not(.touch) footer{display:none}
@@ -86,3 +86,55 @@ dialog p{color:#c5d2df}dialog button,#retry{background:var(--amber);color:#151f2
 #tips dt{overflow-wrap:anywhere}
 .ab button.long{font-size:10px;letter-spacing:-.5px;padding:0}
 @media(max-height:500px){.ab button.long{font-size:9px}}
+#app.touch{
+ --sl:max(env(safe-area-inset-left),5px);--sr:max(env(safe-area-inset-right),5px);
+ --st:max(env(safe-area-inset-top),4px);--sb:max(env(safe-area-inset-bottom),4px);
+ --room:calc(100dvh - var(--st) - var(--sb));height:100dvh;
+ padding:var(--st) var(--sr) var(--sb) var(--sl);
+}
+.touch #stage{flex:none;aspect-ratio:8 / 5}
+.touch .hot button{min-height:42px;min-width:42px;font-size:12px;padding:2px}
+.touch .ab button{height:var(--key);width:var(--key);padding:0;font-size:18px}
+.touch #saving.warn{display:block;position:absolute;z-index:4;top:var(--st);left:50%;transform:translateX(-50%);background:#491e19;padding:4px 10px;border-radius:6px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:650px){
+ #app.touch{--key:clamp(42px,min(6.4vw,15dvh),60px);--rail:calc(var(--key) * 2 + 8px);--pad:0px;--lower:0px;--upper:0px}
+ .touch #stage{width:min(calc(100% - 2 * var(--rail) - 12px),calc(var(--room) * 1.6));max-width:none}
+ .touch header,.touch footer{display:contents}
+ .touch .brand,.touch .title,.touch footer a,.touch #hint,.touch #saving:not(.warn),.touch #full span{display:none}
+ .touch .controls{position:absolute;left:var(--sl);top:calc(var(--st) + 3px);width:var(--rail);display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .touch .controls button{padding:0;min-height:36px;font-size:11px}
+ .touch .controls #mute{grid-row:2;grid-column:span 2}
+ .touch .controls #guide{grid-row:3;grid-column:span 2}
+ .touch #gamepad{position:absolute;inset:var(--st) var(--sr) var(--sb) var(--sl);width:auto;height:auto;min-width:0;align-items:flex-end;padding:0 0 4px}
+ .touch .stick{width:var(--rail);margin-bottom:1dvh}
+ .touch .ab,.touch .hot{width:var(--rail);gap:4px;justify-items:center}
+ .touch .hot{position:absolute;right:0;top:3px}
+ .touch .hot button{width:100%}
+ .touch .hot .ok{background:#245a51;border-color:#67cdb4}
+}
+@media(orientation:landscape) and (max-height:266px){
+ .touch .hot button{min-height:34px}
+ .touch .controls #guide{display:none}
+}
+@media(orientation:portrait){
+ #app.touch{--key:clamp(44px,min(16vw,9dvh),73px);--pad:calc(var(--key) * 2 + 89px);--lower:52px;--upper:50px}
+ .touch #stage{width:min(100%,calc((var(--room) - var(--upper) - var(--lower) - var(--pad)) * 1.6))}
+ .touch #gamepad{position:relative;min-width:0;width:min(100%,590px);align-items:end;padding:8px 3.5% 10px}
+ .touch .stick{width:calc(2 * var(--key) + 7px)}
+ .touch .hot{position:absolute;top:12px;left:0;right:0;grid-template-columns:repeat(4,1fr) 1.5fr;gap:5px}
+ .touch .hot .ok{grid-column:auto}
+ .touch .ab{gap:8px}
+ .touch header,.touch footer{width:100%}
+ .touch footer{flex-direction:column;gap:4px;justify-content:center;text-align:center}
+ .touch #hint{display:block;font-size:11px;margin:0}
+ .touch .brand b{display:none}
+ .touch .controls{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;flex:1;gap:5px}
+ .touch .controls button{padding:0;min-height:36px}
+ .touch #saving:not(.warn)::after{content:'   ·   가로로 돌리면 더 크게 플레이할 수 있어요'}
+}
+@media(orientation:landscape) and (min-height:651px){
+ #app.touch{--pad:175px;--key:65px}
+ .touch #stage{width:min(100%,calc((var(--room) - var(--lower) - var(--upper) - var(--pad)) * 1.6))}
+ .touch .stick{width:145px}
+ .touch .hot{width:156px}
+}

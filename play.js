@@ -24,13 +24,48 @@ function welcome(){
 }
 cover.addEventListener('click',()=>{if(ready&&!stopped)reveal()});
 const total=Object.values(sizes).reduce((a,b)=>a+b,0), received={};
-const saveKey='teogamz.anotherworld.04.v1';
+const saveKey='teogamz.anotherworld.04.v2',backup=saveKey+'.mirror';
 const remember=()=>{if(running&&!$('tips').open)canvas.focus({preventScroll:true})};
-function warn(){ $('saving').textContent='저장 차단됨 · 이 탭에서만 진행'; $('saving').classList.add('warn') }
-let session='';
-try{const key=saveKey+'.probe';localStorage.setItem(key,'1');localStorage.removeItem(key);session=localStorage.getItem(saveKey)||''}catch{warn()}
+function warn(message='저장 차단됨 · 이 탭에서만 진행'){
+ $('saving').textContent=message;$('saving').classList.add('warn');
+}
+function valid(text){
+ try{
+  const x=JSON.parse(text);
+  return x && Array.isArray(x.lv) && x.lv.length===3 && x.lv.every(v=>Number.isInteger(v)&&v>=0&&v<=4) &&
+    ['pearls','runs','wins','best'].every(k=>Number.isInteger(x[k])&&x[k]>=0)&&
+    typeof x.mute==='boolean' && typeof x.trained==='boolean' && x.checkpoint && typeof x.checkpoint==='object' && !Array.isArray(x.checkpoint);
+ }catch{return false}
+}
+let session='',seen=null,disabled=false;
+try{
+ seen=localStorage.getItem(saveKey);
+ const copy=localStorage.getItem(backup);
+ const legacy=(!seen&&!copy)?localStorage.getItem('teogamz.anotherworld.04.v1'):null;
+ session=[seen,copy,legacy].find(valid)||'';
+ if(!session&&(seen||copy)){disabled=true;warn('저장 확인 필요 · 덮어쓰기 중지')}
+ else if(session&&session!==seen){localStorage.setItem(saveKey,session);seen=session}
+ const key=saveKey+'.probe';localStorage.setItem(key,'1');localStorage.removeItem(key);
+}catch{warn()}
 window.teoRead=()=>session;
-window.teoSave=payload=>{session=payload;try{localStorage.setItem(saveKey,payload)}catch{warn()}};
+window.teoSave=payload=>{
+ session=payload;
+ if(disabled)return;
+ try{
+  if(localStorage.getItem(saveKey)!==seen){
+    disabled=true;warn('다른 탭에서 진행됨 · 여기서는 저장 중지');return;
+  }
+  localStorage.setItem(saveKey,payload);seen=payload;
+  // Mirror the committed state, including a cleared checkpoint on death.
+  try{localStorage.setItem(backup,payload)}catch{
+   localStorage.removeItem(backup);warn('기본 저장 완료 · 여분 저장 공간 부족');
+  }
+ }catch{warn()}
+};
+window.teoAttach=flush=>{
+ window.addEventListener('pagehide',flush);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();flush()}});
+};
 window.teoFetch=async function(file){
  const name=String(file).split('/').pop();
  if(!sizes[name])return fetch(file);
@@ -50,7 +85,21 @@ window.teoFetch=async function(file){
  const stream=bytes.stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(stream,{headers:{'Content-Type':name.endsWith('wasm')?'application/wasm':'application/octet-stream'}});
 };
-const hints={home:'방향키  선택   ·   Enter  확인   ·   F1  키 설정',intro:'Enter  대사 읽기   ·   Backspace  이전 대사   ·   Tab  장면 건너뛰기',shore:'Tab  종이배 조사   ·   Enter  서린 만나기',field:'A  조사    S  질주    D  탐색    J  수첩    Enter  목표 따라가기',fight:'A  망치    S  회피    D  꼬리 회전    F  달빛 해방    Esc  정지',gift:'Tab  정령 체험   ·   1, 2, 3  선택   ·   0  유지',puzzle:'방향키  이동    A  회전    H  힌트',pause:'Enter  선택    Esc  돌아가기',journal:'방향키  물건 선택    Tab  이야기 보기    J  닫기'};
+const confirmKeys='Enter / Space';
+const hints={
+ home:'방향키  선택   ·   '+confirmKeys+'  확인',
+ replace:'↑ ↓  선택    '+confirmKeys+'  확인    Esc  취소    ·    성장을 남기려면 재도전을 선택하세요.',
+ tutorial:'방향키  연습 선택   ·   '+confirmKeys+'  확인   ·   Tab  연계기 연습',
+ lab:'1 ~ 6  연계기 선택   ·   Tab 또는 Esc  돌아가기',
+ overture:'Tab 또는 '+confirmKeys+'  결전으로',
+ homecoming:'Tab 또는 '+confirmKeys+'  에필로그로',
+ credits:'Tab 또는 '+confirmKeys+'  여행 기록으로',
+ intro:confirmKeys+'  대사 읽기   ·   ← 또는 Backspace  이전 대사   ·   Tab  장면 건너뛰기',
+ gift:'Tab  정령 체험   ·   1, 2, 3  선택   ·   0  유지',
+ pause:confirmKeys+'  선택    Esc  돌아가기',
+ route:'3  공구 정비    1  연꽃 샘    2  폭풍의 눈',
+ forge:'방향키  비교    '+confirmKeys+'  강화    Esc  돌아가기'
+};
 function notice(msg,label='다시 시도'){
  clearTimeout(transition);cover.classList.remove('leaving');cover.classList.add('problem');
  stopped=true;running=false;$('cover').hidden=false;$('loading').hidden=true;$('retry').hidden=false;$('retry').textContent=label;$('message').textContent=msg;
@@ -58,7 +107,7 @@ function notice(msg,label='다시 시도'){
 const baseKeys=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight','KeyA','KeyS','KeyD','KeyF'];
 const remapped=new Map();
 let currentKeys=baseKeys;
-function syncBindings(json){
+function syncBindings(json,rotateKeys){
  if(!json)return;
  const labels=JSON.parse(json);
  const special={'↑':'ArrowUp','←':'ArrowLeft','↓':'ArrowDown','→':'ArrowRight',SPACE:'Space',SHIFT:'ShiftLeft',CTRL:'ControlLeft',CONTROL:'ControlLeft'};
@@ -70,24 +119,43 @@ function syncBindings(json){
  document.querySelectorAll('.ab button').forEach((btn,i)=>{
   btn.textContent=labels[4+i];btn.classList.toggle('long',btn.textContent.length>2);
  });
- hints.intro='Enter  대사 읽기   ·   ← 또는 Backspace  이전 대사   ·   Tab  장면 건너뛰기';
- hints.shore=move+'  이동    Tab  종이배 조사    Enter  서린 만나기';
- hints.field=a+'  조사    '+s+'  질주    '+d+'  초록빛 탐색    J  수첩    Enter  목표 따라가기';
- hints.fight=a+'  망치    '+s+'  회피    '+d+'  꼬리 회전    '+f+'  달빛 해방    Esc  정지';
- hints.puzzle='방향키  이동    '+a+'  회전    H  힌트';
+ const slot=currentKeys.indexOf('Space');
+ const shoreKeys=slot>=0&&slot<4?'Enter':confirmKeys;
+ const fieldKeys=slot>=0?'Enter':confirmKeys;
+ $('fieldKeys').textContent=fieldKeys;
+ $('shoreKeys').textContent=shoreKeys;
+ $('rotateKeys').textContent=rotateKeys;
+ hints.shore=move+'  이동    Tab  종이배 조사    '+shoreKeys+'  서린 만나기';
+ hints.walk=hints.shore;
+ hints.field=a+'  조사    '+s+'  질주    '+d+'  초록빛 탐색    J  수첩    '+fieldKeys+'  목표 따라가기';
+ hints.journal=fieldKeys+'  부적 지정    방향키  물건 선택    Tab  이야기 보기    J  닫기';
+ hints.fight=a+'  공구 공격    '+s+'  회피    '+d+'  꼬리 회전    '+f+'  달빛 해방    Esc  정지';
+ hints.puzzle='방향키  조각 선택    '+rotateKeys+'  회전    H  조각 하나 자동으로 맞추기';
 }
-window.teoView=(name,lesson,muted,labels,selection)=>{
+let chainText='';
+window.teoChain=(mode,detail)=>{
+ canvas.dataset.chain=mode;$('app').dataset.chain=mode;
+ chainText=detail;
+ if(scene==='fight')$('hint').textContent=detail||hints.fight;
+};
+window.teoView=(name,lesson,muted,labels,selection,accept,rotateKeys,difficulty)=>{
  if(stopped)return;
- syncBindings(labels);
+ syncBindings(labels,rotateKeys);
+ document.querySelector('[data-key="KeyH"]').textContent=name==='puzzle'?'맞추기':'도움';
  scene=name;canvas.dataset.lesson=lesson;
+ canvas.dataset.difficulty=difficulty;
+ hints.weapon='난이도 '+difficulty+'    ·    ← →  난이도 변경    ↑ ↓  무기 선택    '+confirmKeys+'  출발';
+ hints.lost=hints.won='↑ ↓  메뉴 선택    '+confirmKeys+'  확인    ·    재도전에서 무기를 바꿀 수 있습니다';
+ if(scene!=='fight')window.teoChain('','');
  if(!ready)welcome();
  if(running)canvas.dataset.scene=name;
  soundOff=muted;$('mute').textContent=muted?'소리 꺼짐':'소리 켜짐';$('mute').setAttribute('aria-pressed',String(muted));
- $('hint').textContent=hints[name]||(['story','epilogue'].includes(name)?hints.intro:'방향키  선택    Enter  확인    Esc  돌아가기');
+ $('hint').textContent=hints[name]||(['story','epilogue'].includes(name)?hints.intro:'방향키  선택    '+accept+'  확인    Esc  돌아가기');
+ if(name==='fight'&&chainText)$('hint').textContent=chainText;
  if(name==='home'&&selection){
   const [label,id]=JSON.parse(selection);
   canvas.dataset.menu=id;
-  $('hint').textContent='↑ ↓  메뉴 이동    ·    Enter  선택    ·    '+label;
+  $('hint').textContent='↑ ↓  메뉴 이동    ·    '+confirmKeys+'  선택    ·    '+label;
  }else delete canvas.dataset.menu;
 };
 function key(code,down){
@@ -105,7 +173,8 @@ function key(code,down){
 function tap(code){key(code,true);setTimeout(()=>key(code,false),70)}
 $('retry').onclick=()=>location.reload();
 $('mute').onclick=()=>{if(ready&&!running)reveal();remember();tap('KeyM')};
-$('guide').onclick=()=>{if(scene==='fight')tap('Escape');$('tips').showModal()};
+window.teoHelp=()=>{if(!$('tips').open)$('tips').showModal();$('tips').scrollTop=0};
+$('guide').onclick=()=>{if(scene==='fight')tap('Escape');window.teoHelp()};
 $('tips').addEventListener('close',remember);
 $('full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('hint').textContent='브라우저 메뉴에서 전체 화면을 선택하세요.'}remember();
@@ -150,6 +219,7 @@ canvas.addEventListener('pointerdown',remember);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('webglcontextlost',()=>notice('그래픽 연결이 끊겼습니다. 다시 열어 이어 하세요.'));
 window.addEventListener('blur',releaseAll);
+window.addEventListener('orientationchange',releaseAll);
 window.addEventListener('keydown',e=>{
  // A click in the page margin puts keyboard focus on the document instead of the game.
  // Route only main-menu navigation. Keep native controls and the help dialog operable.
@@ -173,7 +243,7 @@ window.addEventListener('keydown',e=>{
  }
  if(!running||$('tips').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code==='F11')return;
- if(e.target===canvas&&['Tab','Space','Backspace','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F1'].includes(e.code))e.preventDefault();
+ if(e.target===canvas&&['Tab','Space','Backspace','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
 },true);
 async function start(){
  if(location.protocol==='file:')return notice('브라우저에서 웹 주소로 열어 주세요. 압축 파일 안에서는 실행할 수 없습니다.');
