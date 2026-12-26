@@ -128,7 +128,6 @@ function syncBindings(json,rotateKeys){
  hints.shore=move+'  이동    Tab  종이배 조사    '+shoreKeys+'  서린 만나기';
  hints.walk=hints.shore;
  hints.field=a+'  조사    '+s+'  질주    '+d+'  초록빛 탐색    J  수첩    '+fieldKeys+'  목표 따라가기';
- hints.journal=fieldKeys+'  부적 지정    방향키  물건 선택    Tab  이야기 보기    J  닫기';
  hints.fight=a+'  공구 공격    '+s+'  회피    '+d+'  꼬리 회전    '+f+'  달빛 해방    Esc  정지';
  hints.puzzle='방향키  조각 선택    '+rotateKeys+'  회전    H  조각 하나 자동으로 맞추기';
 }
@@ -141,6 +140,13 @@ window.teoChain=(mode,detail)=>{
 window.teoView=(name,lesson,muted,labels,selection,accept,rotateKeys,difficulty)=>{
  if(stopped)return;
  syncBindings(labels,rotateKeys);
+ if(name==='journal'){
+  const action={equip:'부적으로 선택',replace:'부적 교체',remove:'부적 빼기',locked:'돌아가기 선택'};
+  const book=lesson==='story'?accept+'  돌아가기    Tab  수집품 보기':
+   lesson==='back'?accept+'  돌아가기    ↑ ↓  수집품으로    Tab  이야기 보기':
+   '방향키  선택    '+accept+'  '+action[lesson]+'    Tab  이야기 보기';
+  hints.journal=book+'    Esc / J / Backspace  닫기';
+ }
  if(name==='puzzle'&&lesson==='1')hints.puzzle='방향키  등불 선택    '+rotateKeys+'  주변 십자 모양 전환    H  한 수 도움';
  if(name==='puzzle'&&lesson==='2')hints.puzzle='방향키  상자 선택    '+rotateKeys+'  반대쪽으로 옮기기    H  한 수 도움';
  document.querySelector('[data-key="KeyH"]').textContent=name==='puzzle'?'맞추기':'도움';
@@ -225,12 +231,14 @@ window.addEventListener('blur',releaseAll);
 window.addEventListener('orientationchange',releaseAll);
 window.addEventListener('keydown',e=>{
  // A click in the page margin puts keyboard focus on the document instead of the game.
- // Route only main-menu navigation. Keep native controls and the help dialog operable.
- if(ready&&!stopped&&scene==='home'&&!$('tips').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!e.isComposing){
+ // Keep menu and journal navigation working after a click outside the canvas.
+ if(ready&&!stopped&&['home','journal'].includes(scene)&&!$('tips').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!e.isComposing){
   const arrow=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code);
   const confirm=['Enter','NumpadEnter','Space'].includes(e.code);
   const nativeTarget=e.target.closest?.('a,button,input,select,textarea,[contenteditable]');
-  if(arrow||(confirm&&!nativeTarget&&running)){
+  const closeBook=scene==='journal'&&['Escape','KeyJ','Backspace'].includes(e.code);
+  const bookTab=scene==='journal'&&e.code==='Tab'&&!nativeTarget;
+  if(arrow||closeBook||bookTab||(confirm&&!nativeTarget&&running)){
    if(!running)reveal();
    if(e.target!==canvas){
     e.stopImmediatePropagation();e.preventDefault();
