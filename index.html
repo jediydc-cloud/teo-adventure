@@ -7,7 +7,7 @@
 <title>이세계로 간 테오 · 잃어버린 물건들 | TeoGamz</title>
 <meta name="description" content="야근 중 딱 5분 눈을 붙인 테오의 모험. 다섯 마을을 돌며 물건을 모으고 마지막 한 사람까지 집에 데려다주세요. 설치 없이 브라우저에서 즐기는 테오겜즈 액션 게임입니다.">
 <link rel="icon" href="teogamz.png">
-<link rel="stylesheet" href="ui.css?v=0.3.8">
+<link rel="stylesheet" href="ui.css?v=0.3.10">
 </head>
 <body>
 <main id="app">
@@ -51,7 +51,7 @@
 <h1>이세계로 간 테오</h1><div class="sub">잃어버린 물건들</div>
 <div id="loading"><progress aria-label="게임 불러오기" max="100" value="0"></progress></div>
 <p role="status" id="message">물안개 나루로 가는 길을 여는 중…</p>
-<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.8</small>
+<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.10</small>
 <button id="retry" hidden>다시 열기</button>
 <noscript>이 게임을 플레이하려면 자바스크립트를 켜 주세요.</noscript>
 </div>
@@ -73,7 +73,7 @@
 <dt id="fieldKeys">Enter / Space</dt><dd>금빛 목표로 이동</dd>
 <dt>길 잇기</dt><dd><b id="rotateKeys">A / Enter / Space</b>로 선택한 조각 회전<br><b>H</b>로 조각 하나 자동으로 맞추기</dd>
 <dt data-slot="4">A</dt><dd>물건 조사 또는 길게 눌러 공구로 3연격</dd>
-<dt data-slot="5">S</dt><dd>질주 또는 회피로 물길 남기기</dd><dt data-slot="6">D</dt><dd>주변 탐색, 전투 중 물길 폭발과 적탄 반사</dd>
+<dt data-slot="5">S</dt><dd>질주 또는 회피로 물길 남기기 · 비스듬히 닿으면 벽을 따라 이동</dd><dt data-slot="6">D</dt><dd>주변 탐색, 전투 중 물길 폭발·적탄 반사·상자 밀기</dd>
 <dt data-slot="7">F</dt><dd>달빛이 가득 차면 해방</dd><dt>Tab</dt><dd>대화 건너뛰기, 적 조준, 정령 체험</dd>
 <dt>←</dt><dd>이전 대사 다시 읽기 · Backspace도 가능</dd>
 <dt>J · H</dt><dd>수집 수첩 · 도움말</dd>
@@ -82,7 +82,7 @@
 <p><b>위험 신호</b>　남은 체력이 3분의 1보다 적으면 빨간 경고등이 켜집니다. 4장 방어전에서는 적 깃발 3개가 세워지면 체력이 남아 있어도 실패합니다. 깃발을 세우는 적에게 다가가 D로 저지하세요.</p>
 <p><b>소리로 읽는 전투</b>　모터만 돌면 거리를 좁히세요. 빠르게 철컥거릴 때가 적중입니다. 짧은 경고음이 두 번 울리면 붉은 공격 범위에서 벗어나세요. 높은 소리 두 번과 금빛 신호가 함께 뜨면 D로 연계기를 쓰세요.</p>
 <p><b>연계기</b>　서로 다른 계열의 정령을 모으세요. S로 회피하거나 A를 길게 눌러 3타를 친 뒤 금빛 신호가 뜨면 1.05초 안에 D를 누르세요. 조합에 따라 시작 동작이 다릅니다. 재사용까지 4.6초가 걸립니다. 튜토리얼과 갈림길에서 Tab으로 연습할 수 있어요.</p>
-<p><b>전투</b>　파란 항아리 뒤에서 적탄을 막거나 가까이에서 D로 터뜨리세요. 황금 정예를 쓰러뜨리면 달빛을 얻습니다. 새 전투에서는 달빛이 0부터 차며, 적탄에 맞춰 D를 누르면 반사할 수 있어요.</p>
+<p><b>전투</b>　상자와 바위 뒤에서 적탄과 돌진을 피하세요. 나무 상자 가까이에서 D를 누르면 금빛 화살표 방향으로 밀어냅니다. 상자가 부서지면서 처음 맞은 적에게 피해를 주고, 보스가 아닌 적은 잠시 기절합니다. 파란 항아리도 엄폐물로 쓰거나 가까이에서 D로 터뜨릴 수 있습니다. 붉은 섬광은 피해, 하늘색 파동과 ‘무적’ 표시는 피해를 받지 않았다는 뜻입니다. 황금 정예를 쓰러뜨리면 달빛을 얻습니다. 새 전투에서는 달빛이 0부터 차며, 적탄에 맞춰 D를 누르면 반사할 수 있어요.</p>
 <p><b>성장</b>　적이 떨어뜨린 초록 구슬은 체력을 20% 회복합니다. 1장 끝, 3장 첫 전투 후, 5장 첫 전투 후에 광석 3 · 4 · 6개로 공구를 강화하세요. 진화 후 광석 2개는 진주 1개로 바뀝니다.</p>
 <p><b>발견</b>　북쪽, 가운데, 남쪽 순서로 물건이 열립니다. 장마다 세 가지를 찾으면 보라색 비밀길을 발견할 수 있습니다. 물건의 능력은 이번 장까지 유지됩니다. 수첩에서 하나를 지정하면 다음 여정 내내 효과를 받습니다.</p>
 <p><b>재도전</b>　사망하면 1장부터 시작합니다. 진주와 공방 강화, 수집 기록은 남습니다. 첫 전투를 아직 돌파하지 못했다면 적을 둘 이상 처치한 뒤 패배해도 첫 보상은 진주 2개, 이후에는 1개를 받습니다.</p>
@@ -90,7 +90,7 @@
 <p>플레이 기록은 현재 브라우저에 남습니다. 시크릿 창을 닫거나 사이트 데이터를 지우면 사라질 수 있어요. 터치 조작은 가로 화면을 권장합니다.</p>
 <form method="dialog"><button>게임으로 돌아가기</button></form></dialog>
 </main>
-<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15119972,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14916725,"index.wasm":9331566}};</script>
+<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15145732,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14942662,"index.wasm":9331566}};</script>
 <script src="index.js" defer></script>
-<script src="play.js?v=0.3.8" defer></script>
+<script src="play.js?v=0.3.10" defer></script>
 </body></html>
