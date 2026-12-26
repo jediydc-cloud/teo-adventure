@@ -7,7 +7,7 @@
 <title>이세계로 간 테오 · 잃어버린 물건들 | TeoGamz</title>
 <meta name="description" content="야근 중 딱 5분 눈을 붙인 테오의 모험. 다섯 마을을 돌며 물건을 모으고 마지막 한 사람까지 집에 데려다주세요. 설치 없이 브라우저에서 즐기는 테오겜즈 액션 게임입니다.">
 <link rel="icon" href="teogamz.png">
-<link rel="stylesheet" href="ui.css?v=0.3.7">
+<link rel="stylesheet" href="ui.css?v=0.3.8">
 </head>
 <body>
 <main id="app">
@@ -51,7 +51,7 @@
 <h1>이세계로 간 테오</h1><div class="sub">잃어버린 물건들</div>
 <div id="loading"><progress aria-label="게임 불러오기" max="100" value="0"></progress></div>
 <p role="status" id="message">물안개 나루로 가는 길을 여는 중…</p>
-<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.7</small>
+<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.8</small>
 <button id="retry" hidden>다시 열기</button>
 <noscript>이 게임을 플레이하려면 자바스크립트를 켜 주세요.</noscript>
 </div>
@@ -78,7 +78,8 @@
 <dt>←</dt><dd>이전 대사 다시 읽기 · Backspace도 가능</dd>
 <dt>J · H</dt><dd>수집 수첩 · 도움말</dd>
 <dt>Esc · M</dt><dd>뒤로 또는 일시 정지 · 음소거</dd></dl>
-<p><b>현장 공구</b>　기본 공구인 충전 임팩트렌치는 고속 연타와 회피 중 접촉 피해가 강점입니다. 몽키렌치는 세 번째 공격으로 방패를 뚫습니다. 체인 후크는 멀리 있는 일반 적을 끌어옵니다.</p>
+<p><b>현장 공구</b>　충전 임팩트렌치는 고속 연타와 회피 중 접촉 피해가 강점입니다. 몽키렌치는 세 번째 공격으로 방패를 뚫고, 기본 공격이 적중하면 0.4초 동안 받는 피해가 15% 줄어듭니다. 다시 맞히면 지속 시간만 갱신됩니다. 체인 후크는 멀리 있는 일반 적을 끌어옵니다.</p>
+<p><b>위험 신호</b>　남은 체력이 3분의 1보다 적으면 빨간 경고등이 켜집니다. 4장 방어전에서는 적 깃발 3개가 세워지면 체력이 남아 있어도 실패합니다. 깃발을 세우는 적에게 다가가 D로 저지하세요.</p>
 <p><b>소리로 읽는 전투</b>　모터만 돌면 거리를 좁히세요. 빠르게 철컥거릴 때가 적중입니다. 짧은 경고음이 두 번 울리면 붉은 공격 범위에서 벗어나세요. 높은 소리 두 번과 금빛 신호가 함께 뜨면 D로 연계기를 쓰세요.</p>
 <p><b>연계기</b>　서로 다른 계열의 정령을 모으세요. S로 회피하거나 A를 길게 눌러 3타를 친 뒤 금빛 신호가 뜨면 1.05초 안에 D를 누르세요. 조합에 따라 시작 동작이 다릅니다. 재사용까지 4.6초가 걸립니다. 튜토리얼과 갈림길에서 Tab으로 연습할 수 있어요.</p>
 <p><b>전투</b>　파란 항아리 뒤에서 적탄을 막거나 가까이에서 D로 터뜨리세요. 황금 정예를 쓰러뜨리면 달빛을 얻습니다. 새 전투에서는 달빛이 0부터 차며, 적탄에 맞춰 D를 누르면 반사할 수 있어요.</p>
@@ -89,7 +90,7 @@
 <p>플레이 기록은 현재 브라우저에 남습니다. 시크릿 창을 닫거나 사이트 데이터를 지우면 사라질 수 있어요. 터치 조작은 가로 화면을 권장합니다.</p>
 <form method="dialog"><button>게임으로 돌아가기</button></form></dialog>
 </main>
-<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15116660,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14913815,"index.wasm":9331566}};</script>
+<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15119972,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14916725,"index.wasm":9331566}};</script>
 <script src="index.js" defer></script>
-<script src="play.js?v=0.3.7" defer></script>
+<script src="play.js?v=0.3.8" defer></script>
 </body></html>

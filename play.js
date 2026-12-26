@@ -145,7 +145,8 @@ window.teoView=(name,lesson,muted,labels,selection,accept,rotateKeys,difficulty)
  scene=name;canvas.dataset.lesson=lesson;
  canvas.dataset.difficulty=difficulty;
  hints.weapon='난이도 '+difficulty+'    ·    ← →  난이도 변경    ↑ ↓  무기 선택    '+confirmKeys+'  출발';
- hints.lost=hints.won='↑ ↓  메뉴 선택    '+confirmKeys+'  확인    ·    재도전에서 무기를 바꿀 수 있습니다';
+ hints.won='↑ ↓  메뉴 선택    '+confirmKeys+'  확인    ·    재도전에서 무기를 바꿀 수 있습니다';
+ hints.lost=lesson==='fall'?'도전 종료    ·    잠시 후 이번 도전의 기록을 확인하세요.':hints.won;
  if(scene!=='fight')window.teoChain('','');
  if(!ready)welcome();
  if(running)canvas.dataset.scene=name;
