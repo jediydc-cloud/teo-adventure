@@ -141,6 +141,8 @@ window.teoChain=(mode,detail)=>{
 window.teoView=(name,lesson,muted,labels,selection,accept,rotateKeys,difficulty)=>{
  if(stopped)return;
  syncBindings(labels,rotateKeys);
+ if(name==='puzzle'&&lesson==='1')hints.puzzle='방향키  등불 선택    '+rotateKeys+'  주변 십자 모양 전환    H  한 수 도움';
+ if(name==='puzzle'&&lesson==='2')hints.puzzle='방향키  상자 선택    '+rotateKeys+'  반대쪽으로 옮기기    H  한 수 도움';
  document.querySelector('[data-key="KeyH"]').textContent=name==='puzzle'?'맞추기':'도움';
  scene=name;canvas.dataset.lesson=lesson;
  canvas.dataset.difficulty=difficulty;

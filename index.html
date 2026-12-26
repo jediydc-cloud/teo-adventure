@@ -7,7 +7,7 @@
 <title>이세계로 간 테오 · 잃어버린 물건들 | TeoGamz</title>
 <meta name="description" content="야근 중 딱 5분 눈을 붙인 테오의 모험. 다섯 마을을 돌며 물건을 모으고 마지막 한 사람까지 집에 데려다주세요. 설치 없이 브라우저에서 즐기는 테오겜즈 액션 게임입니다.">
 <link rel="icon" href="teogamz.png">
-<link rel="stylesheet" href="ui.css?v=0.3.12">
+<link rel="stylesheet" href="ui.css?v=0.3.13">
 </head>
 <body>
 <main id="app">
@@ -51,7 +51,7 @@
 <h1>이세계로 간 테오</h1><div class="sub">잃어버린 물건들</div>
 <div id="loading"><progress aria-label="게임 불러오기" max="100" value="0"></progress></div>
 <p role="status" id="message">물안개 나루로 가는 길을 여는 중…</p>
-<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.12</small>
+<small class="edition">공개 베타 &nbsp;·&nbsp; v0.3.13</small>
 <button id="retry" hidden>다시 열기</button>
 <noscript>이 게임을 플레이하려면 자바스크립트를 켜 주세요.</noscript>
 </div>
@@ -67,11 +67,11 @@
 <dl><dt id="moveKeys">방향키</dt><dd>이동</dd><dt>방향키</dt><dd>메뉴 선택 · 퍼즐 이동</dd><dt>Enter / Space</dt><dd>두 키 모두 메뉴 선택과 대사 진행에 쓸 수 있어요.</dd>
 <dt>무기 선택</dt><dd>튜토리얼 뒤와 재도전 때 ↑ ↓ 로 선택하고 Enter / Space로 출발하세요. 1 충전 임팩트렌치 · 2 몽키렌치 · 3 체인 후크로 바로 출발할 수도 있어요. 이어 하기는 지금 쓰는 무기를 유지해요.</dd>
 <dt>무기 기술</dt><dd>A 3타 또는 반격이 적중하면 다음 D에 무기 기술이 추가돼요. 임팩트렌치는 가까운 적에게 3연타, 몽키렌치는 직선 파쇄, 체인 후크는 적을 끌어 모아요. 범위에 적이 없으면 충전은 남아요.</dd>
-<dt>검기 반격</dt><dd>로크의 연속 참격은 붉은 길 밖으로 피하세요. 칼날이 닿는 순간 S로 회피하면 A로 검기를 되돌려 남은 참격을 끊을 수 있어요.</dd>
+<dt>검기 반격</dt><dd>붉은 길을 벗어나면 안전합니다. 반격하려면 참격 게이지가 금빛 구간에 닿을 때 S로 회피하고, ‘검기 반격’이 뜨면 시간이 다 가기 전에 A를 누르세요.</dd>
 <dt>마지막 물결</dt><dd>로크의 체력이 20% 남으면 밀물에 푸른 원 안으로 들어가고, 썰물에는 붉은 원 밖으로 빠져나오세요. 양갈래 사격은 가운데 틈으로 피할 수 있어요.</dd>
 <dt>난이도</dt><dd>무기 선택 화면에서 ← 보통 / → 어려움. 어려움은 적의 수와 공격력이 늘고 전투 승리마다 진주를 1개 더 받습니다.</dd>
 <dt id="fieldKeys">Enter / Space</dt><dd>금빛 목표로 이동</dd>
-<dt>길 잇기</dt><dd><b id="rotateKeys">A / Enter / Space</b>로 선택한 조각 회전<br><b>H</b>로 조각 하나 자동으로 맞추기</dd>
+<dt>퍼즐</dt><dd>방향키로 선택하고 <b id="rotateKeys">A / Enter / Space</b>로 회전·점등·짐 옮기기<br><b>H</b>로 한 수 도움받기</dd>
 <dt data-slot="4">A</dt><dd>물건 조사 또는 길게 눌러 공구로 3연격</dd>
 <dt data-slot="5">S</dt><dd>질주 또는 회피로 물길 남기기 · 벽에 막히면 바로 방향을 틀어 회피</dd><dt data-slot="6">D</dt><dd>주변 탐색, 전투 중 물길 폭발·적탄 반사·상자 밀기</dd>
 <dt data-slot="7">F</dt><dd>달빛이 가득 차면 해방</dd><dt>Tab</dt><dd>대화 건너뛰기, 적 조준, 정령 체험</dd>
@@ -83,7 +83,7 @@
 <p><b>소리로 읽는 전투</b>　모터만 돌면 거리를 좁히세요. 빠르게 철컥거릴 때가 적중입니다. 짧은 경고음이 두 번 울리면 붉은 공격 범위에서 벗어나세요. 높은 소리 두 번과 금빛 신호가 함께 뜨면 D로 연계기를 쓰세요.</p>
 <p><b>연계기</b>　서로 다른 계열의 정령을 모으세요. S로 회피하거나 A를 길게 눌러 3타를 친 뒤 금빛 신호가 뜨면 1.05초 안에 D를 누르세요. 조합에 따라 시작 동작이 다릅니다. 재사용까지 4.6초가 걸립니다. 튜토리얼과 갈림길에서 Tab으로 연습할 수 있어요.</p>
 <p><b>전투</b>　상자와 바위 뒤에서 적탄과 돌진을 피하세요. 금빛 화살표가 뜨면 D로 나무 상자를 미세요. 꼬리 회전이 충전 중일 때는 상자만 밀 수 있습니다. 상자가 부서지면서 처음 맞은 적에게 피해를 주고, 보스가 아닌 적은 잠시 기절합니다. 파란 항아리도 엄폐물로 쓰거나 가까이에서 D로 터뜨릴 수 있습니다. 붉은 섬광은 피해, 하늘색 파동과 ‘무적’ 표시는 피해를 받지 않았다는 뜻입니다. 황금 정예를 쓰러뜨리면 달빛을 얻습니다. 새 전투에서는 달빛이 0부터 차며, 적탄에 맞춰 D를 누르면 반사할 수 있어요.</p>
-<p><b>길 잇기</b>　재도전하면 각 장의 퍼즐 경로가 바뀝니다. 이어하기는 고르던 조각과 길을 유지합니다. H를 누르면 조각을 하나 맞춥니다.</p>
+<p><b>퍼즐</b>　길 잇기는 조각을 돌려 양쪽을 이으세요. 등불 밝히기는 선택한 등불과 상하좌우가 함께 바뀝니다. 모두 켜면 성공입니다. 짐 나누기는 양쪽 무게가 같도록 상자를 옮기세요. H로 한 수씩 도움을 받을 수 있습니다. 이어하기는 풀던 상태를 유지합니다.</p>
 <p><b>성장</b>　적이 떨어뜨린 초록 구슬은 체력을 20% 회복합니다. 4장 부두를 지키면 최대 체력의 20%를 회복하고, 그래도 60% 미만이면 최대 10%를 더 회복합니다. 1장 끝, 3장 첫 전투 후, 5장 첫 전투 후에 광석 3 · 4 · 6개로 공구를 강화하세요. 진화 후 광석 2개는 진주 1개로 바뀝니다.</p>
 <p><b>발견</b>　북쪽, 가운데, 남쪽 순서로 물건이 열립니다. 장마다 세 가지를 찾으면 보라색 비밀길을 발견할 수 있습니다. 물건의 능력은 이번 장까지 유지됩니다. 수첩에서 하나를 지정하면 다음 여정 내내 효과를 받습니다.</p>
 <p><b>재도전</b>　사망하면 1장부터 시작합니다. 진주와 공방 강화, 수집 기록은 남습니다. 첫 전투를 아직 돌파하지 못했다면 적을 둘 이상 처치한 뒤 패배해도 첫 보상은 진주 2개, 이후에는 1개를 받습니다.</p>
@@ -91,7 +91,7 @@
 <p>플레이 기록은 현재 브라우저에 남습니다. 시크릿 창을 닫거나 사이트 데이터를 지우면 사라질 수 있어요. 터치 조작은 가로 화면을 권장합니다.</p>
 <form method="dialog"><button>게임으로 돌아가기</button></form></dialog>
 </main>
-<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15152580,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14949472,"index.wasm":9331566}};</script>
+<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15259616,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14932301,"index.wasm":9331566}};</script>
 <script src="index.js" defer></script>
-<script src="play.js?v=0.3.12" defer></script>
+<script src="play.js?v=0.3.13" defer></script>
 </body></html>
