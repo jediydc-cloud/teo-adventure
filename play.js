@@ -141,11 +141,8 @@ window.teoView=(name,lesson,muted,labels,selection,accept,rotateKeys,difficulty)
  if(stopped)return;
  syncBindings(labels,rotateKeys);
  if(name==='journal'){
-  const action={equip:'부적으로 선택',replace:'부적 교체',remove:'부적 빼기',locked:'돌아가기 선택'};
-  const book=lesson==='story'?accept+'  돌아가기    Tab  수집품 보기':
-   lesson==='back'?accept+'  돌아가기    ↑ ↓  수집품으로    Tab  이야기 보기':
-   '방향키  선택    '+accept+'  '+action[lesson]+'    Tab  이야기 보기';
-  hints.journal=book+'    Esc / J / Backspace  닫기';
+  const book=lesson==='story'?'Tab  부적 보기':'방향키  부적 열람    Tab  이야기 보기';
+  hints.journal=book+'    '+accept+' / Esc / J / Backspace  닫기';
  }
  if(name==='puzzle'&&lesson==='1')hints.puzzle='방향키  등불 선택    '+rotateKeys+'  주변 십자 모양 전환    H  한 수 도움';
  if(name==='puzzle'&&lesson==='2')hints.puzzle='방향키  상자 선택    '+rotateKeys+'  반대쪽으로 옮기기    H  한 수 도움';

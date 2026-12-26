@@ -7,7 +7,7 @@
 <title>이세계로 간 테오 · 잃어버린 물건들 | TeoGamz</title>
 <meta name="description" content="야근 중 딱 5분 눈을 붙인 테오의 모험. 다섯 마을을 돌며 물건을 모으고 마지막 한 사람까지 집에 데려다주세요. 설치 없이 브라우저에서 즐기는 테오겜즈 액션 게임입니다.">
 <link rel="icon" href="teogamz.png">
-<link rel="stylesheet" href="ui.css?v=1.0.1">
+<link rel="stylesheet" href="ui.css?v=1.0.2">
 </head>
 <body>
 <main id="app">
@@ -51,7 +51,7 @@
 <h1>이세계로 간 테오</h1><div class="sub">잃어버린 물건들</div>
 <div id="loading"><progress aria-label="게임 불러오기" max="100" value="0"></progress></div>
 <p role="status" id="message">물안개 나루로 가는 길을 여는 중…</p>
-<small class="edition">정식판 &nbsp;·&nbsp; v1.0.1</small>
+<small class="edition">정식판 &nbsp;·&nbsp; v1.0.2</small>
 <button id="retry" hidden>다시 열기</button>
 <noscript>이 게임을 플레이하려면 자바스크립트를 켜 주세요.</noscript>
 </div>
@@ -76,7 +76,7 @@
 <dt data-slot="5">S</dt><dd>질주 또는 회피로 물길 남기기 · 벽에 막히면 바로 방향을 틀어 회피</dd><dt data-slot="6">D</dt><dd>주변 탐색, 전투 중 물길 폭발·적탄 반사·상자 밀기</dd>
 <dt data-slot="7">F</dt><dd>달빛이 가득 차면 해방</dd><dt>Tab</dt><dd>대화 건너뛰기, 적 조준, 정령 체험</dd>
 <dt>←</dt><dd>이전 대사 다시 읽기 · Backspace도 가능</dd>
-<dt>수집 수첩</dt><dd>J로 열기 · 방향키로 선택 · Enter / Space로 확인 · Tab으로 이야기 전환 · Esc / J / Backspace로 닫기</dd>
+<dt>부적 수첩</dt><dd>J로 열기 · 방향키로 열람 · Tab으로 이야기 전환 · Enter / Space / Esc / J / Backspace로 닫기</dd>
 <dt>H</dt><dd>도움말</dd>
 <dt>Esc · M</dt><dd>뒤로 또는 일시 정지 · 음소거</dd></dl>
 <p><b>현장 공구</b>　충전 임팩트렌치는 고속 연타와 회피 중 접촉 피해가 강점입니다. 몽키렌치는 세 번째 공격으로 방패를 뚫고, 기본 공격이 적중하면 0.4초 동안 받는 피해가 15% 줄어듭니다. 다시 맞히면 지속 시간만 갱신됩니다. 체인 후크는 멀리 있는 일반 적을 끌어옵니다.</p>
@@ -88,14 +88,14 @@
 <p><b>진주(영구 강화)</b>　공방에서 체력·공격력·회피를 강화하세요. 진주와 강화 효과는 사망 후 재도전해도 남습니다.</p>
 <p><b>광석(무기 강화)</b>　1장 끝, 3장과 5장 첫 전투 후에 각각 광석 3 · 4 · 6개로 무기를 강화하세요. 최종 진화 후 광석 2개는 진주 1개로 바뀝니다. 사망하면 남은 광석과 무기 단계는 초기화됩니다.</p>
 <p><b>회복</b>　적이 떨어뜨린 초록 구슬은 체력을 20% 회복합니다. 4장 부두를 지키면 최대 체력의 20%를 회복하고, 그래도 60% 미만이면 최대 10%를 더 회복합니다.</p>
-<p><b>발견</b>　북쪽, 가운데, 남쪽 순서로 물건이 열립니다. 장마다 세 가지를 찾으면 보라색 비밀길을 발견할 수 있습니다. 물건의 능력은 이번 장까지 유지됩니다.</p>
-<p><b>부적</b>　수집품 20개 중 1개만 부적으로 선택할 수 있습니다. 그 효과는 다음 재도전의 1~5장에서 유지됩니다. ‘부적 빼기’는 다음 도전의 선택만 취소합니다. 수집 기록과 진행 중인 여정의 효과는 그대로입니다.</p>
+<p><b>발견</b>　북쪽, 가운데, 남쪽 순서로 물건이 열립니다. 장마다 세 가지를 찾으면 보라색 비밀길을 발견할 수 있습니다.</p>
+<p><b>부적</b>　처음 발견하면 즉시 효과를 얻습니다. 모은 부적은 최대 20종까지 함께 적용되고, 사망 후에도 유지됩니다. 각 장의 북쪽 부적은 그 장 첫 전투에서 보호막을 한 번 줍니다. 다시 찾거나 현장 단서와 겹쳐도 중복되지 않습니다. J로 부적 수첩을 열어 효과와 위치 단서를 확인하세요.</p>
 <p><b>재도전</b>　사망하면 1장부터 시작합니다. 진주와 공방 강화, 수집 기록은 남습니다. 첫 전투를 아직 돌파하지 못했다면 적을 둘 이상 처치한 뒤 패배해도 첫 보상은 진주 2개, 이후에는 1개를 받습니다.</p>
 <p><b>새 게임</b>　초기화를 확인하면 진행 중인 여정, 진주, 강화, 수첩과 전적이 모두 지워집니다. 살아 있다면 Esc로 저장하고 첫 화면에서 이어 하기를 선택하세요.</p>
 <p>플레이 기록은 현재 브라우저에 남습니다. 시크릿 창을 닫거나 사이트 데이터를 지우면 사라질 수 있어요. 터치 조작은 가로 화면을 권장합니다.</p>
 <form method="dialog"><button>게임으로 돌아가기</button></form></dialog>
 </main>
-<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15262160,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14934861,"index.wasm":9331566}};</script>
+<script>window.teoConfig={"cfg":{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15262944,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"persistentPaths":[]},"sizes":{"index.pck":14935097,"index.wasm":9331566}};</script>
 <script src="index.js" defer></script>
-<script src="play.js?v=1.0.1" defer></script>
+<script src="play.js?v=1.0.2" defer></script>
 </body></html>
